@@ -47,7 +47,7 @@ export function LegalShell({
           Última actualización: {updated}
         </p>
         <div
-          className="mt-10 flex flex-col gap-5 leading-relaxed [&_a]:font-medium [&_a]:text-electric [&_h2]:mt-6 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_li]:ml-5 [&_li]:list-disc [&_p]:text-[0.975rem] [&_p]:text-foreground/90 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2"
+          className="mt-10 flex flex-col gap-5 leading-relaxed [&_a]:font-medium [&_a]:text-electric-ink [&_h2]:mt-6 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_li]:ml-5 [&_li]:list-disc [&_p]:text-[0.975rem] [&_p]:text-foreground/90 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2"
         >
           {children}
         </div>

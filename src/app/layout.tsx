@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/site/analytics";
+import { CookieConsent } from "@/components/site/cookie-consent";
 
 // Cuerpo / UI
 const inter = Inter({
@@ -75,10 +76,8 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: {
-    icon: "/logo.svg",
-    apple: "/logo.svg",
-  },
+  // Iconos: los generan los ficheros de convención de src/app
+  // (favicon.ico, icon.tsx en PNG 192/512 y apple-icon.tsx en PNG 180).
 };
 
 export const viewport: Viewport = {
@@ -98,6 +97,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {children}
+        <CookieConsent />
         <Analytics />
       </body>
     </html>

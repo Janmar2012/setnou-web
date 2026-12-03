@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Logo } from "@/components/site/logo";
 import { XecRegalForm } from "@/components/site/xec-regal-form";
 
+// Al redefinir openGraph se pierde la imagen raíz: se vuelve a declarar.
+const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Setnou Studio" };
+
 const DESC =
   "Bescanvia el xec regal de Setnou Studio: una pàgina web a mida valorada en 800 €. Sorteig solidari de Nadal 2026.";
 
@@ -12,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/xec-regal" },
   // Página privada del ganador: fuera de los buscadores.
   robots: { index: false, follow: false },
-  openGraph: { title: "Xec regal · Setnou Studio", description: DESC, url: "/xec-regal", locale: "ca_ES" },
+  openGraph: { title: "Xec regal · Setnou Studio", description: DESC, url: "/xec-regal", locale: "ca_ES", images: [OG_IMAGE] },
 };
 
 const INCLOU = ["Disseny a mida", "Adaptada a mòbil", "Fins a 5 pàgines", "2 idiomes", "SEO i GEO inclosos"];

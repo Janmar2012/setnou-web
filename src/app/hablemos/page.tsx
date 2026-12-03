@@ -4,6 +4,9 @@ import { Logo } from "@/components/site/logo";
 import { HablemosWizard } from "@/components/site/hablemos-wizard";
 import { GameModal } from "@/components/game/game-modal";
 
+// Al redefinir openGraph se pierde la imagen raíz: se vuelve a declarar.
+const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Setnou Studio" };
+
 const HABLEMOS_DESC =
   "Cuéntanos tu negocio en cuatro pasos y mira cómo va tomando forma tu web. Sin compromiso.";
 
@@ -15,11 +18,13 @@ export const metadata: Metadata = {
     title: "Hablemos de tu web · Setnou Studio",
     description: HABLEMOS_DESC,
     url: "/hablemos",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hablemos de tu web · Setnou Studio",
     description: HABLEMOS_DESC,
+    images: [OG_IMAGE.url],
   },
 };
 
