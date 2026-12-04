@@ -12,7 +12,7 @@ export default function NotFound() {
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-5 text-center">
       <Logo className="h-9" />
       <div className="flex flex-col items-center gap-3">
-        <span className="font-display text-[clamp(4rem,18vw,9rem)] font-extrabold leading-none tracking-[-0.04em] text-magenta">
+        <span className="font-display text-[clamp(4rem,18vw,9rem)] font-extrabold leading-none tracking-[-0.04em] text-electric-ink">
           404
         </span>
         <h1 className="font-display text-2xl font-extrabold tracking-tight md:text-3xl">
