@@ -7,7 +7,7 @@
 @theme inline {
   /* ── Setnou · paleta Candy Pop (solo colores) ── */
   --color-electric: #0075FF;
-  /* Variante para TEXTO pequeño sobre fondo claro: 5,2:1 (WCAG AA). */
+  /* Variante con contraste AA: texto sobre fondo claro y fondo de textos en blanco (5,2:1). */
   --color-electric-ink: #0064DD;
   --color-sky: #00C0FF;
   --color-magenta: #FF4FD8;

@@ -17,7 +17,7 @@ const SERVICIOS = [
     title: "Diseño web",
     desc: "Webs rápidas, limpias y con personalidad. Nada de plantillas genéricas.",
     chip: "bg-electric text-paper",
-    hover: "hover:bg-electric hover:text-paper",
+    hover: "hover:bg-electric-ink hover:text-paper",
   },
   {
     icon: Search,
@@ -448,12 +448,12 @@ export default function Home() {
         </section>
 
         {/* ════ CTA final ════ */}
-        <section id="contacto" className="border-y-2 border-ink bg-electric text-paper">
+        <section id="contacto" className="border-y-2 border-ink bg-electric-ink text-paper">
           <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-24 md:py-28">
             <h2 className="max-w-3xl font-display text-[clamp(2.5rem,7vw,4.5rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">
               ¿Tienes un proyecto en mente?
             </h2>
-            <p className="max-w-md text-lg leading-relaxed text-paper/85">
+            <p className="max-w-md text-lg leading-relaxed text-paper">
               Cuéntanos qué necesitas y te respondemos en menos de 24 h. Sin compromiso.
             </p>
             <HablemosLink className="btn-pop inline-flex items-center gap-2 rounded-full bg-magenta px-8 py-4 text-lg font-semibold text-ink">
