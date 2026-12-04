@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { openGameModal } from "@/components/game/game-events";
 import { track } from "@/components/site/analytics";
+import { InfoPrivacidad } from "@/components/site/info-privacidad";
 
 /* ── Opciones ── */
 
@@ -531,12 +532,13 @@ export function HablemosWizard() {
         </div>
 
         {/* Consentimiento de privacidad (solo en el último paso) */}
+        {ultimo && <InfoPrivacidad />}
         {ultimo && (
           <label className="flex items-start gap-3 text-sm text-muted-foreground">
             <input type="checkbox" name="privacidad" required className="mt-1 size-4 shrink-0 accent-magenta" />
             <span>
               He leído y acepto la{" "}
-              <a href="/privacidad" target="_blank" className="font-medium text-electric underline underline-offset-2">
+              <a href="/privacidad" target="_blank" className="font-medium text-electric-ink underline underline-offset-2">
                 política de privacidad
               </a>
               .
@@ -687,7 +689,7 @@ function VistaPrevia({ d }: { d: Datos }) {
 /* ── Subcomponentes ── */
 
 const inputClass =
-  "w-full rounded-xl border-2 border-ink bg-card px-4 py-3 text-base font-normal outline-none transition-colors focus:border-magenta";
+  "w-full rounded-xl border-2 border-ink bg-card px-4 py-3 text-base font-normal outline-none transition-colors focus:border-magenta focus-visible:ring-3 focus-visible:ring-electric focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
 
 function Chip({ activo, onClick, children }: { activo: boolean; onClick: () => void; children: React.ReactNode }) {
   return (

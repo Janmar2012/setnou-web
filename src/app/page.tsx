@@ -3,7 +3,7 @@ import { Nav } from "@/components/site/nav";
 import { Stats } from "@/components/site/stats";
 import { ContactButton } from "@/components/site/contact-button";
 import { HablemosLink } from "@/components/site/hablemos-link";
-import { CookieConsent, CookiePrefsButton } from "@/components/site/cookie-consent";
+import { CookiePrefsButton } from "@/components/site/cookie-consent";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { Logo } from "@/components/site/logo";
 import { PortfolioGrid } from "@/components/site/portfolio-grid";
@@ -363,7 +363,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-5">
             <div className="reveal mb-14 flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
-                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-electric">Portfolio</p>
+                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-electric-ink">Portfolio</p>
                 <h2 className="font-display text-[clamp(2rem,5vw,3.25rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
                   Proyectos que hablan por sí solos.
                 </h2>
@@ -494,7 +494,6 @@ export default function Home() {
       <ScrollReveal />
       <ContactButton />
       <GameModal />
-      <CookieConsent />
     </>
   );
 }

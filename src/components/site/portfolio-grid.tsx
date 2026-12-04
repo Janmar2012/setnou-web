@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight, Plus } from "lucide-react";
 
 export type Proyecto = {
@@ -33,9 +34,9 @@ const SHOT: Record<string, string> = {
 };
 
 function Card({ p }: { p: Proyecto }) {
+  const local = SHOT[p.url];
   const shot =
-    SHOT[p.url] ??
-    `https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=900&h=700`;
+    local ?? `https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=900&h=700`;
   return (
     <a
       href={p.url}
@@ -44,10 +45,17 @@ function Card({ p }: { p: Proyecto }) {
       aria-label={`Ver el proyecto ${p.title} (se abre en otra pestaña)`}
       className="reveal is-visible card-pop group flex flex-col overflow-hidden rounded-2xl bg-card"
     >
-      <div
-        className={`relative h-52 overflow-hidden border-b-2 border-ink bg-cover bg-top ${p.block}`}
-        style={{ backgroundImage: `url(${shot})` }}
-      >
+      <div className={`relative h-52 overflow-hidden border-b-2 border-ink ${p.block}`}>
+        {/* Decorativa: el enlace ya lleva aria-label. next/image sirve WebP y
+            el tamaño justo (srcset) en vez del JPG de 1000 px. */}
+        <Image
+          src={shot}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 360px, 100vw"
+          className="object-cover object-top"
+          unoptimized={!local}
+        />
         <span className="absolute left-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-semibold text-ink shadow-sm">
           {p.pill}
         </span>
@@ -58,7 +66,7 @@ function Card({ p }: { p: Proyecto }) {
       <div className="flex flex-col gap-2 p-6">
         <h3 className="font-display text-2xl font-bold tracking-tight">{p.title}</h3>
         <p className="text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-        <span className="mt-1 text-sm font-semibold text-electric">
+        <span className="mt-1 text-sm font-semibold text-electric-ink">
           {p.url.replace("https://", "")}
         </span>
       </div>

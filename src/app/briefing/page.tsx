@@ -3,6 +3,9 @@ import { Logo } from "@/components/site/logo";
 import { BriefingForm } from "@/components/site/briefing-form";
 import { GameModal } from "@/components/game/game-modal";
 
+// Al redefinir openGraph se pierde la imagen raíz: se vuelve a declarar.
+const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Setnou Studio" };
+
 const BRIEFING_DESC =
   "Cuéntanos los detalles de tu proyecto web. Cuanto más nos cuentes, mejor será la propuesta. Te respondemos en menos de 24 h.";
 
@@ -16,11 +19,13 @@ export const metadata: Metadata = {
     title: "Briefing de tu proyecto · Setnou Studio",
     description: BRIEFING_DESC,
     url: "/briefing",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Briefing de tu proyecto · Setnou Studio",
     description: BRIEFING_DESC,
+    images: [OG_IMAGE.url],
   },
 };
 

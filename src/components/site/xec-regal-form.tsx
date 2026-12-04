@@ -4,11 +4,12 @@ import { useState } from "react";
 import { ArrowRight, Check, Loader2, Send, Ticket } from "lucide-react";
 import { track } from "@/components/site/analytics";
 import { IDIOMES, MAX_IDIOMES } from "@/lib/xec-regal";
+import { InfoPrivacidad } from "@/components/site/info-privacidad";
 
 type Pas = "validar" | "dades" | "fet";
 
 const inputClass =
-  "rounded-xl border-2 border-ink bg-card px-4 py-3 text-base font-normal outline-none transition-colors focus:border-magenta";
+  "rounded-xl border-2 border-ink bg-card px-4 py-3 text-base font-normal outline-none transition-colors focus:border-magenta focus-visible:ring-3 focus-visible:ring-electric focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
 
 async function envia(cos: Record<string, unknown>): Promise<string | null> {
   try {
@@ -84,7 +85,7 @@ export function XecRegalForm() {
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
           Hem rebut les teves dades. Ens posarem en contacte amb tu aviat per començar la teva web.
           Si vols afegir alguna cosa, escriu-nos a{" "}
-          <a href="mailto:cristian@setnou.com" className="font-medium text-electric underline underline-offset-2">cristian@setnou.com</a>.
+          <a href="mailto:cristian@setnou.com" className="font-medium text-electric-ink underline underline-offset-2">cristian@setnou.com</a>.
         </p>
       </div>
     );
@@ -128,7 +129,7 @@ export function XecRegalForm() {
         <span className="font-display text-2xl font-extrabold leading-none text-magenta">02</span>
         <h2 className="font-display text-xl font-bold tracking-tight md:text-2xl">Les teves dades</h2>
       </div>
-      <p className="-mt-2 inline-flex items-center gap-2 text-sm font-medium text-electric">
+      <p className="-mt-2 inline-flex items-center gap-2 text-sm font-medium text-electric-ink">
         <Check className="size-4" /> Xec vàlid · butlleta {butlleta}
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -182,11 +183,12 @@ export function XecRegalForm() {
         </div>
       </div>
       {honeypot}
+      <InfoPrivacidad idioma="ca" />
       <label className="flex items-start gap-3 text-sm text-muted-foreground">
         <input type="checkbox" name="privacitat" required className="mt-1 size-4 shrink-0 accent-magenta" />
         <span>
           He llegit i accepto la{" "}
-          <a href="/privacidad" target="_blank" className="font-medium text-electric underline underline-offset-2">política de privacitat</a>.
+          <a href="/privacidad" target="_blank" className="font-medium text-electric-ink underline underline-offset-2">política de privacitat</a>.
         </span>
       </label>
       {avis}

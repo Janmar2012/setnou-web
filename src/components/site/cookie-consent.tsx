@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "setnou-cookies";
+export const STORAGE_KEY = "setnou-cookies";
 const PREFS_EVENT = "setnou:cookie-prefs";
-const CONSENT_EVENT = "setnou:consent";
+export const CONSENT_EVENT = "setnou:consent";
 
 /** Reabre el banner para cambiar las preferencias de cookies. */
 export function openCookiePrefs() {
@@ -42,6 +42,8 @@ function emitConsent(granted: boolean) {
  * Aviso de cookies. Aparece en la primera visita y cuando el usuario pulsa
  * "Preferencias de cookies". La elección se guarda en localStorage y se
  * comunica a Analytics (Consent Mode v2): no se mide nada sin aceptar.
+ * "Aceptar" y "Rechazar" tienen el mismo tamaño, borde y peso (criterio AEPD).
+ * Se monta en el layout raíz para que aparezca entre por la página que entre.
  */
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -96,7 +98,7 @@ export function CookieConsent() {
         <button
           type="button"
           onClick={() => decide("rejected")}
-          className="inline-flex flex-1 items-center justify-center rounded-full border-2 border-ink px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-secondary"
+          className="btn-pop inline-flex flex-1 items-center justify-center rounded-full bg-paper px-4 py-2.5 text-sm font-semibold text-ink"
         >
           Rechazar
         </button>
