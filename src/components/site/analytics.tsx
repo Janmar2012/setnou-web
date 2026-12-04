@@ -13,7 +13,17 @@ import { CONSENT_EVENT, STORAGE_KEY } from "@/components/site/cookie-consent";
  *   con el consentimiento por defecto denegado y actualizado a "granted".
  * - Si después rechaza, el banner llama a gtag('consent','update',denied).
  */
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-8HHEK238TT";
+// Etiquetas GA4 que se cargan (todas solo tras aceptar):
+// - NEXT_PUBLIC_GA4_ID: propiedad de la cuenta «Setnou» de Analytics.
+//   Darla de alta en Vercel (Production y Preview): G-78Q0420FZH.
+//   Si no está, se usa ese mismo valor por defecto.
+// - NEXT_PUBLIC_GA_ID: etiqueta antigua G-8HHEK238TT (commit 3de5cdf), que no
+//   está en ninguna cuenta de Analytics de cristian@setnou.com. Se mantiene
+//   hasta que Cristian decida si se sustituye por la nueva.
+const GA_IDS = [
+  process.env.NEXT_PUBLIC_GA4_ID || "G-78Q0420FZH",
+  process.env.NEXT_PUBLIC_GA_ID || "G-8HHEK238TT",
+].filter((id, i, all) => /^G-[A-Z0-9]+$/.test(id) && all.indexOf(id) === i);
 
 /** Registra un evento en GA4 si está cargado (no hace nada si no). */
 export function track(event: string, params?: Record<string, unknown>) {
@@ -41,7 +51,7 @@ export function Analytics() {
   // En el servidor siempre "false": nada de Google en el HTML inicial.
   const granted = useSyncExternalStore(suscribir, leerConsentimiento, () => false);
 
-  if (!GA_ID || !granted) return null;
+  if (GA_IDS.length === 0 || !granted) return null;
 
   return (
     <>
@@ -58,11 +68,11 @@ export function Analytics() {
           });
           gtag('consent','update',{ analytics_storage:'granted' });
           gtag('js', new Date());
-          gtag('config','${GA_ID}',{ anonymize_ip:true });
+          ${GA_IDS.map((id) => `gtag('config','${id}');`).join("\n          ")}
         `}
       </Script>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_IDS[0]}`}
         strategy="afterInteractive"
       />
     </>
